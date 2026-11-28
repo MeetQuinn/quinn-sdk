@@ -4,6 +4,7 @@ export * from './members';
 export * from './automations';
 export * from './roles';
 export * from './courses';
+export * from './course-discussion';
 export * from './programs';
 export * from './assignments';
 export * from './progressions';

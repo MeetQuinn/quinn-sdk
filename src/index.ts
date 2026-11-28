@@ -15,6 +15,7 @@ import { AuthoringService } from './services/authoring';
 import { AssessmentsService } from './services/assessments';
 import { AssignmentsService } from './services/assignments';
 import { CoursesService } from './services/courses';
+import { CourseDiscussionService } from './services/course-discussion';
 import { GroupsService } from './services/groups';
 import { KnowledgeService } from './services/knowledge';
 import { LocationsService } from './services/locations';
@@ -50,6 +51,7 @@ export { QuinnMutationGuardError } from './mutation-access';
 export { AutomationsService } from './services/automations';
 export { AssessmentsService } from './services/assessments';
 export { AuthoringService } from './services/authoring';
+export { CourseDiscussionService } from './services/course-discussion';
 export {
   KnowledgeDocumentsService,
   KnowledgeFoldersService,
@@ -75,6 +77,7 @@ export class Quinn {
   readonly notification: NotificationService;
   readonly roles: RolesService;
   readonly courses: CoursesService;
+  readonly courseDiscussion: CourseDiscussionService;
   readonly assignments: AssignmentsService;
   readonly progressions: ProgressionsService;
   readonly groups: GroupsService;
@@ -110,6 +113,10 @@ export class Quinn {
     );
     this.roles = new RolesService(this.http, this.assertMutationAllowed);
     this.courses = new CoursesService(this.http, this.assertMutationAllowed);
+    this.courseDiscussion = new CourseDiscussionService(
+      this.http,
+      this.assertMutationAllowed
+    );
     this.assignments = new AssignmentsService(this.http);
     this.progressions = new ProgressionsService(this.http);
     this.groups = new GroupsService(this.http, this.assertMutationAllowed);
