@@ -16,3 +16,4 @@ export * from './sign-off-reviews';
 export * from './notification';
 export * from './authoring';
 export * from './workflows';
+export * from './career-paths';

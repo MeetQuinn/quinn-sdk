@@ -14,6 +14,7 @@ import { AutomationsService } from './services/automations';
 import { AuthoringService } from './services/authoring';
 import { AssessmentsService } from './services/assessments';
 import { AssignmentsService } from './services/assignments';
+import { CareerPathsService } from './services/career-paths';
 import { CoursesService } from './services/courses';
 import { GroupsService } from './services/groups';
 import { KnowledgeService } from './services/knowledge';
@@ -50,6 +51,7 @@ export { QuinnMutationGuardError } from './mutation-access';
 export { AutomationsService } from './services/automations';
 export { AssessmentsService } from './services/assessments';
 export { AuthoringService } from './services/authoring';
+export { CareerPathsService } from './services/career-paths';
 export {
   KnowledgeDocumentsService,
   KnowledgeFoldersService,
@@ -68,6 +70,7 @@ export class Quinn {
   readonly automations: AutomationsService;
   readonly authoring: AuthoringService;
   readonly assessments: AssessmentsService;
+  readonly careerPaths: CareerPathsService;
   readonly organizations: OrganizationsService;
   readonly knowledge: KnowledgeService;
   readonly locations: LocationsService;
@@ -100,6 +103,7 @@ export class Quinn {
     );
     this.authoring = new AuthoringService(this.http);
     this.assessments = new AssessmentsService(this.http);
+    this.careerPaths = new CareerPathsService(this.http, this.assertMutationAllowed);
     this.organizations = new OrganizationsService(this.http, this.assertMutationAllowed);
     this.knowledge = new KnowledgeService(this.http, this.assertMutationAllowed);
     this.locations = new LocationsService(this.http, this.assertMutationAllowed);
