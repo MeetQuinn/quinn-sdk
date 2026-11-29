@@ -53,6 +53,8 @@ export interface CareerPathInterest {
   firstLevelName: string | null;
   /** The caller may add them or say not now. */
   canDecide: boolean;
+  /** The caller may take them off the Path (org admins, once added). */
+  canRemove: boolean;
 }
 
 export interface CareerPathInterestResult {
