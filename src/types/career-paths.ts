@@ -121,7 +121,7 @@ export interface RoleSkillTargets {
   memberCount: number;
   minScored: number;
   levels: SkillLevelOption[];
-  skills: RoleSkillTarget[];
+  skillRubrics: RoleSkillTarget[];
 }
 
 export interface RoleSkillTargetsInput {
